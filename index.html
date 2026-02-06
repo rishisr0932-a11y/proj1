@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Devuuuu 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background:radial-gradient(circle at top,#ffd6e8,#ffeef5);
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.hearts span{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:rise 8s linear infinite;
+  opacity:.7;
+}
+@keyframes rise{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* Pages */
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.page.active{display:flex;animation:fadeIn .8s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.card{
+  background:white;
+  padding:45px;
+  border-radius:45px;
+  max-width:560px;
+  width:92%;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(255,120,180,.35);
+  animation:cardPop .8s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes cardPop{
+  from{transform:scale(.6);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1,h2{
+  font-family:'Pacifico',cursive;
+  color:#ff3f86;
+}
+
+p{
+  font-size:19px;
+  color:#ff5c9d;
+  line-height:1.9;
+}
+
+/* GIF cards */
+.gif{
+  width:360px;
+  margin:30px auto;
+  padding:18px;
+  border-radius:34px;
+  background:linear-gradient(145deg,#ffe3f0,#fff);
+  border:3px solid #ffd0e5;
+  box-shadow:0 20px 50px rgba(255,120,180,.4);
+  animation:float 4.5s ease-in-out infinite;
+}
+@keyframes float{
+  50%{transform:translateY(-14px)}
+}
+
+/* Buttons */
+button{
+  background:linear-gradient(135deg,#ff4d8d,#ff8ab8);
+  border:none;
+  color:white;
+  font-size:20px;
+  padding:15px 36px;
+  border-radius:50px;
+  cursor:pointer;
+  margin:14px;
+  box-shadow:0 12px 30px rgba(255,77,141,.45);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.06)}
+}
+
+/* NO button */
+#noBtn{
+  position:absolute;
+  animation:shake .15s infinite alternate;
+}
+@keyframes shake{
+  from{transform:translateX(-2px)}
+  to{transform:translateX(2px)}
+}
+
+/* Typing page FIX */
+#p3 .scroll{
+  max-height:70vh;
+  overflow-y:auto;
+  padding-right:10px;
+}
+#typing{
+  white-space:pre-wrap;
+  line-height:2;
+  word-spacing:4px;
+  font-size:19px;
+  color:#ff5c9d;
+}
+.sticky{
+  position:sticky;
+  bottom:0;
+  background:white;
+  padding-top:30px;
+}
+
+/* Music button */
+.music{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  font-size:22px;
+  background:#ff6aa2;
+  padding:14px;
+  border-radius:50%;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(255,120,180,.45);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<div class="hearts">
+  <span style="left:10%">💗</span>
+  <span style="left:30%">💕</span>
+  <span style="left:50%">💖</span>
+  <span style="left:70%">💞</span>
+</div>
+
+<!-- Music -->
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/13/audio_5c4e2c9d9a.mp3">
+</audio>
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="card">
+    <h1>Hey Devuuuu 💕</h1>
+    <img class="gif" src="https://media.giphy.com/media/9d3LQ6TdV2Flo8ODTU/giphy.gif">
+    <p>This is a soft hug before anything else 🤍</p>
+    <button onclick="go(2)">Enter 💗</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="card">
+    <h2>Will you be my Valentine? 💘</h2>
+    <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <button onclick="go(3)">YES 😍</button>
+    <button id="noBtn">NO 😤</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="card">
+    <div class="scroll">
+      <div id="typing"></div>
+      <div class="sticky">
+        <button onclick="go(4)">I Get It 💗</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="card">
+    <h2>Come Here 🤍</h2>
+    <img class="gif" src="https://media.giphy.com/media/ZBQhoZC0nqknSviPqT/giphy.gif">
+    <p>*tight hug, no words needed*</p>
+    <button onclick="go(5)">Forgive Me 💕</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <div class="card">
+    <h1>I Love You Devuuuu 💖</h1>
+    <img class="gif" src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+    <p>
+      I’ll irritate you sometimes…
+      but I’ll love you always 💞
+    </p>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  if(n===3) type();
+}
+
+/* Typing FIX (FINAL) */
+const msg = `Hey Devuuuu…
+
+I know I irritate you sometimes.
+I say things without thinking,
+or push your patience a little too far.
+
+I never mean to hurt you.
+I’m still learning —
+because you matter to me.
+More than you know 💗`;
+
+let i=0;
+function type(){
+  const el=document.getElementById('typing');
+  el.innerHTML="";
+  i=0;
+
+  const t=setInterval(()=>{
+    const ch = msg.charAt(i);
+    if(ch === " ") el.innerHTML += "&nbsp;";
+    else if(ch === "\n") el.innerHTML += "<br>";
+    else el.innerHTML += ch;
+
+    i++;
+    if(i>=msg.length) clearInterval(t);
+  },45);
+}
+
+/* NO button escape */
+const no=document.getElementById('noBtn');
+no.onmouseover=()=>{
+  no.style.left=Math.random()*70+"%";
+  no.style.top=Math.random()*70+"%";
+};
+
+/* Music toggle */
+const m=document.getElementById('bgm');
+function toggleMusic(){ m.paused ? m.play() : m.pause(); }
+</script>
+
+</body>
+</html>
